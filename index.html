@@ -1,0 +1,539 @@
+{\rtf1\ansi\ansicpg1252\cocoartf2868
+\cocoatextscaling0\cocoaplatform0{\fonttbl\f0\fswiss\fcharset0 Helvetica;}
+{\colortbl;\red255\green255\blue255;}
+{\*\expandedcolortbl;;}
+\paperw11900\paperh16840\margl1440\margr1440\vieww11520\viewh8400\viewkind0
+\pard\tx720\tx1440\tx2160\tx2880\tx3600\tx4320\tx5040\tx5760\tx6480\tx7200\tx7920\tx8640\pardirnatural\partightenfactor0
+
+\f0\fs24 \cf0 <!DOCTYPE html>\
+<html lang="it">\
+<head>\
+    <meta charset="UTF-8">\
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">\
+    <title>Google Educator L1 - Incontro 1 Recap</title>\
+    <script src="https://cdn.tailwindcss.com"></script>\
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>\
+    <style>\
+        /* Base styling and custom scrollbar for better UI */\
+        body \{\
+            background-color: #f8fafc; /* Tailwind slate-50 */\
+            color: #1e293b; /* Tailwind slate-800 */\
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;\
+        \}\
+        \
+        /* Chart Container Strict Styling Requirements */\
+        .chart-container \{\
+            position: relative;\
+            width: 100%;\
+            max-width: 400px; /* Constrained maximum width */\
+            margin-left: auto;\
+            margin-right: auto;\
+            height: 250px; /* Defined responsive height */\
+            max-height: 300px;\
+            display: flex;\
+            justify-content: center;\
+            align-items: center;\
+        \}\
+        \
+        @media (min-width: 768px) \{\
+            .chart-container \{\
+                height: 300px;\
+            \}\
+        \}\
+\
+        /* Utility for hiding scrollbar but keeping functionality */\
+        .no-scrollbar::-webkit-scrollbar \{\
+            display: none;\
+        \}\
+        .no-scrollbar \{\
+            -ms-overflow-style: none;\
+            scrollbar-width: none;\
+        \}\
+\
+        .completed-task \{\
+            text-decoration: line-through;\
+            color: #94a3b8; /* slate-400 */\
+        \}\
+    </style>\
+</head>\
+<body class="antialiased min-h-screen flex flex-col">\
+\
+    <!-- Chosen Palette: Google Workspace Inspired Neutrals (Slate background, White cards, Blue/Green/Yellow/Red subtle accents) -->\
+    <!-- Application Structure Plan: A single-page interactive dashboard designed to serve as a study hub. It's divided into three functional areas: 'Theory/Modules' (Accordion style for space-saving exploration of concepts), 'Linguistic Bridge' (Live-searchable glossary for the English exam), and 'Practical Simulation' (Interactive checklist linked to a dynamic progress chart). This structure breaks down the dense textual report into task-oriented learning zones, encouraging active reading and self-assessment. -->\
+    <!-- Visualization & Content Choices: 1) Progress Chart -> Goal: Inform/Motivate -> Viz: Chart.js Doughnut -> Interaction: Updates dynamically as lab tasks are checked -> Justification: Provides immediate visual feedback on practical readiness. 2) Glossary -> Goal: Organize/Find -> Viz: HTML Table -> Interaction: JS text filtering -> Justification: Allows quick lookup of terms crucial for the English exam. 3) Modules -> Goal: Inform -> Viz: Styled HTML Cards -> Interaction: Click to expand -> Justification: Keeps the UI clean while allowing deep dives into specific topics. -->\
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->\
+\
+    <!-- Header -->\
+    <header class="bg-white shadow-sm sticky top-0 z-50">\
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex items-center justify-between">\
+            <div class="flex items-center gap-2">\
+                <span class="text-2xl">\uc0\u55356 \u57235 </span>\
+                <h1 class="text-xl font-bold text-slate-800">Educator L1 <span class="text-blue-600">Bootcamp</span></h1>\
+            </div>\
+            <div class="text-sm text-slate-500 font-medium">\
+                Incontro 1: Cloud & Organizzazione\
+            </div>\
+        </div>\
+    </header>\
+\
+    <!-- Main Content -->\
+    <main class="flex-grow max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 w-full space-y-8">\
+        \
+        <!-- Intro Section -->\
+        <section class="bg-white rounded-2xl p-6 shadow-sm border border-slate-100">\
+            <h2 class="text-2xl font-bold mb-3 text-slate-800">Benvenuto al tuo Hub di Ripasso</h2>\
+            <p class="text-slate-600 leading-relaxed">\
+                Questa dashboard interattiva sintetizza i concetti chiave del primo incontro sulle applicazioni Cloud (Drive, Gmail, Keep, Tasks). L'obiettivo \'e8 prepararti ad affrontare i <strong>Performance Labs</strong> dell'esame di certificazione. Esplora i moduli teorici per ripassare le funzioni "Plus", usa il glossario per superare la barriera linguistica e mettiti alla prova con la simulazione pratica.\
+            </p>\
+        </section>\
+\
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">\
+            \
+            <!-- Left Column: Theory & Glossary -->\
+            <div class="lg:col-span-2 space-y-8">\
+                \
+                <!-- Modules Section -->\
+                <section>\
+                    <div class="mb-4">\
+                        <h3 class="text-xl font-bold text-slate-800 flex items-center gap-2">\
+                            <span>\uc0\u55357 \u56538 </span> Moduli Didattici\
+                        </h3>\
+                        <p class="text-sm text-slate-500 mt-1">Clicca sui moduli per espandere i concetti chiave e le funzioni avanzate Workspace Plus.</p>\
+                    </div>\
+                    \
+                    <div class="space-y-4" id="modules-container">\
+                        <!-- Populated by JS -->\
+                    </div>\
+                </section>\
+\
+                <!-- Glossary Section -->\
+                <section class="bg-white rounded-2xl p-6 shadow-sm border border-slate-100">\
+                    <div class="mb-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">\
+                        <div>\
+                            <h3 class="text-xl font-bold text-slate-800 flex items-center gap-2">\
+                                <span>\uc0\u55357 \u56803 \u65039 </span> Glossario Esame (ITA \u10132  ENG)\
+                            </h3>\
+                            <p class="text-sm text-slate-500 mt-1">L'esame sar\'e0 in lingua inglese. Cerca i termini tecnici qui.</p>\
+                        </div>\
+                        <div class="relative w-full sm:w-64">\
+                            <span class="absolute inset-y-0 left-0 flex items-center pl-3 text-slate-400">\uc0\u55357 \u56589 </span>\
+                            <input type="text" id="glossary-search" placeholder="Cerca termine..." class="w-full pl-10 pr-4 py-2 border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all">\
+                        </div>\
+                    </div>\
+                    \
+                    <div class="overflow-x-auto rounded-lg border border-slate-200">\
+                        <table class="w-full text-left border-collapse">\
+                            <thead>\
+                                <tr class="bg-slate-50 border-b border-slate-200">\
+                                    <th class="py-3 px-4 font-semibold text-slate-700">Termine Italiano</th>\
+                                    <th class="py-3 px-4 font-semibold text-blue-700">English Interface</th>\
+                                </tr>\
+                            </thead>\
+                            <tbody id="glossary-body" class="divide-y divide-slate-100">\
+                                <!-- Populated by JS -->\
+                            </tbody>\
+                        </table>\
+                    </div>\
+                    <div id="no-results" class="hidden text-center py-4 text-slate-500 text-sm">Nessun termine trovato.</div>\
+                </section>\
+\
+            </div>\
+\
+            <!-- Right Column: Lab Simulation & Chart -->\
+            <div class="space-y-8">\
+                \
+                <!-- Progress Chart Section -->\
+                <section class="bg-white rounded-2xl p-6 shadow-sm border border-slate-100 flex flex-col items-center">\
+                    <h3 class="text-lg font-bold text-slate-800 w-full text-left mb-2 flex items-center gap-2">\
+                        <span>\uc0\u55357 \u56522 </span> Prontezza Laboratorio\
+                    </h3>\
+                    <p class="text-sm text-slate-500 w-full text-left mb-4">Completa gli step del Performance Lab sottostante per monitorare i tuoi progressi in tempo reale.</p>\
+                    \
+                    <!-- CRITICAL: Chart Container styled according to strict requirements -->\
+                    <div class="chart-container">\
+                        <canvas id="progressChart"></canvas>\
+                    </div>\
+                    <div class="mt-4 text-center">\
+                        <span class="text-3xl font-bold text-blue-600" id="progress-percentage">0%</span>\
+                        <p class="text-xs text-slate-400 uppercase tracking-wide mt-1">Completato</p>\
+                    </div>\
+                </section>\
+\
+                <!-- Interactive Lab Checklist -->\
+                <section class="bg-slate-800 rounded-2xl p-6 shadow-md text-white">\
+                    <div class="mb-4">\
+                        <h3 class="text-xl font-bold flex items-center gap-2 text-yellow-400">\
+                            <span>\uc0\u55356 \u57263 </span> Exam Practice Lab\
+                        </h3>\
+                        <p class="text-sm text-slate-300 mt-1">Scenario: <em>You are preparing the materials for the upcoming "Science Fair".</em> (Interfaccia Sandbox)</p>\
+                    </div>\
+                    \
+                    <div class="space-y-3 mt-6" id="lab-checklist">\
+                        <!-- Populated by JS -->\
+                    </div>\
+\
+                    <div class="mt-6 p-4 bg-slate-700/50 rounded-lg border border-slate-600">\
+                        <p class="text-xs text-slate-300 flex items-start gap-2">\
+                            <span class="text-yellow-400 font-bold">\uc0\u9888 \u65039  TIP:</span>\
+                            Nell'esame reale, ricordati di usare il pulsante "Check My Progress" nella barra laterale dopo aver completato ogni step per assicurarti che i punti vengano registrati!\
+                        </p>\
+                    </div>\
+                </section>\
+\
+            </div>\
+        </div>\
+    </main>\
+\
+    <footer class="bg-white border-t border-slate-200 mt-12 py-6">\
+        <div class="max-w-7xl mx-auto px-4 text-center text-slate-500 text-sm">\
+            Interactive Recap Dashboard - Modulo 1. Non \'e8 richiesto alcun salvataggio dati.\
+        </div>\
+    </footer>\
+\
+    <!-- JavaScript Logic -->\
+    <script>\
+        // --- 1. Data Storage ---\
+        \
+        const modulesData = [\
+            \{\
+                id: 'drive',\
+                icon: '\uc0\u55357 \u56550 ',\
+                title: 'Google Drive & Shared Drives',\
+                subtitle: "L'hub centrale per l'archiviazione e la collaborazione.",\
+                color: 'blue',\
+                content: `\
+                    <ul class="space-y-2 text-sm text-slate-600">\
+                        <li><strong class="text-slate-800">Organizzazione:</strong> Creazione di cartelle (Folders) e sottocartelle. Uso del tasto destro per spostare, rinominare o cambiare colore.</li>\
+                        <li><strong class="text-slate-800">Ricerca Avanzata:</strong> Utilizzo dei filtri per tipo di file, proprietario e data di modifica.</li>\
+                        <li class="bg-blue-50 p-2 rounded border border-blue-100"><strong class="text-blue-800">\uc0\u10024  Shared Drives (Plus Advantage):</strong> Spazi di archiviazione del team dove i file appartengono alla scuola e non al singolo. Ideale per dipartimenti o consigli di classe.</li>\
+                        <li class="bg-purple-50 p-2 rounded border border-purple-100"><strong class="text-purple-800">\uc0\u55358 \u56598  Gemini in Drive (Plus):</strong> Capacit\'e0 di interrogare i documenti. Esempio: "Riassumi il PDF del PTOF" o "Trova la tabella dei voti nel foglio presenze".</li>\
+                    </ul>\
+                `\
+            \},\
+            \{\
+                id: 'gmail',\
+                icon: '\uc0\u55357 \u56551 ',\
+                title: 'Gmail & Comunicazione',\
+                subtitle: 'Gestire il flusso di informazioni senza stress.',\
+                color: 'red',\
+                content: `\
+                    <ul class="space-y-2 text-sm text-slate-600">\
+                        <li><strong class="text-slate-800">Etichette (Labels):</strong> Non sono cartelle, ma tag. Un'email pu\'f2 avere pi\'f9 etichette contemporaneamente.</li>\
+                        <li><strong class="text-slate-800">Filtri (Filters):</strong> Regole automatiche per smistare la posta (es. "Se l'oggetto contiene 'Circolare', applica l'etichetta 'Amministrazione'").</li>\
+                        <li><strong class="text-slate-800">Posta Prioritaria (Priority Inbox):</strong> Visualizzazione personalizzata con messaggi "Importanti e non letti" in alto.</li>\
+                        <li class="bg-purple-50 p-2 rounded border border-purple-100"><strong class="text-purple-800">\uc0\u55358 \u56598  Gemini in Gmail (Plus):</strong> "Help me write" per bozze rapide e "Summarize" per riassumere lunghi scambi di email tra colleghi.</li>\
+                    </ul>\
+                `\
+            \},\
+            \{\
+                id: 'keep',\
+                icon: '\uc0\u55357 \u56541 ',\
+                title: 'Keep & Tasks',\
+                subtitle: 'La gestione del tempo e degli appunti rapidi.',\
+                color: 'yellow',\
+                content: `\
+                    <ul class="space-y-2 text-sm text-slate-600">\
+                        <li><strong class="text-slate-800">Google Keep:</strong> Note rapide, liste di controllo (checklists), promemoria basati su ora o luogo. Possibilit\'e0 di estrarre testo da immagini (OCR).</li>\
+                        <li><strong class="text-slate-800">Google Tasks:</strong> Gestione delle scadenze integrata in Gmail e Calendar. Trasforma un'email in un'attivit\'e0 semplicemente trascinandola.</li>\
+                    </ul>\
+                `\
+            \}\
+        ];\
+\
+        const glossaryData = [\
+            \{ ita: 'Drive Condivisi', eng: 'Shared Drives' \},\
+            \{ ita: 'Sposta in', eng: 'Move to' \},\
+            \{ ita: 'Condiviso con me', eng: 'Shared with me' \},\
+            \{ ita: 'Impostazioni', eng: 'Settings' \},\
+            \{ ita: 'Cerca nella posta', eng: 'Search mail' \},\
+            \{ ita: 'Archivia', eng: 'Archive' \},\
+            \{ ita: 'Speciali (Stella)', eng: 'Starred' \},\
+            \{ ita: 'Posticipa', eng: 'Snooze' \},\
+            \{ ita: 'Nota a comparsa / Lista', eng: 'Checklist / Note' \},\
+            \{ ita: 'Aggiungi attivit\'e0', eng: 'Add a task' \}\
+        ];\
+\
+        const labTasks = [\
+            \{ id: 'task1', text: '<strong>Drive:</strong> Create a folder named <code>Science Fair 2026</code>. Inside it, create a new <strong>Google Doc</strong> titled <code>Project List</code>.' \},\
+            \{ id: 'task2', text: '<strong>Drive:</strong> Share the folder with <code>principal@school.edu</code> as a <strong>Commenter</strong>.' \},\
+            \{ id: 'task3', text: '<strong>Gmail:</strong> Search for an email with the subject "Science Fair".' \},\
+            \{ id: 'task4', text: '<strong>Gmail:</strong> Create a <strong>Filter</strong> for all future emails from <code>science-dept@school.edu</code> to automatically apply the <strong>Label</strong> <code>Science</code>.' \},\
+            \{ id: 'task5', text: '<strong>Keep:</strong> Create a new <strong>Note</strong> with a checklist of 3 items: <code>Buy posters</code>, <code>Print labels</code>, <code>Invite parents</code>.' \},\
+            \{ id: 'task6', text: '<strong>Tasks:</strong> Create a <strong>Task</strong> named <code>Submit Fair Report</code> and set the due date for tomorrow.' \}\
+        ];\
+\
+        // State Management\
+        let completedTasks = new Set();\
+        let progressChartInstance = null;\
+\
+        // --- 2. Initialization & DOM Elements ---\
+        \
+        document.addEventListener('DOMContentLoaded', () => \{\
+            renderModules();\
+            renderGlossary(glossaryData);\
+            renderLabTasks();\
+            initChart();\
+            setupSearchListener();\
+        \});\
+\
+        // --- 3. Rendering Functions ---\
+\
+        function renderModules() \{\
+            const container = document.getElementById('modules-container');\
+            \
+            modulesData.forEach((mod, index) => \{\
+                const isOpen = index === 0; // Open first one by default\
+                \
+                const card = document.createElement('div');\
+                card.className = 'bg-white border border-slate-200 rounded-xl overflow-hidden transition-all duration-200 hover:shadow-md';\
+                \
+                card.innerHTML = `\
+                    <button class="w-full px-5 py-4 flex items-center justify-between bg-white hover:bg-slate-50 transition-colors focus:outline-none" onclick="toggleModule('$\{mod.id\}')">\
+                        <div class="flex items-center gap-3">\
+                            <span class="text-2xl">$\{mod.icon\}</span>\
+                            <div class="text-left">\
+                                <h4 class="font-bold text-slate-800">$\{mod.title\}</h4>\
+                                <p class="text-xs text-slate-500 hidden sm:block">$\{mod.subtitle\}</p>\
+                            </div>\
+                        </div>\
+                        <span id="icon-$\{mod.id\}" class="text-slate-400 transform transition-transform duration-300 $\{isOpen ? 'rotate-180' : ''\}">\uc0\u9660 </span>\
+                    </button>\
+                    <div id="content-$\{mod.id\}" class="$\{isOpen ? 'block' : 'hidden'\} px-5 pb-5 pt-2 border-t border-slate-100 bg-slate-50/50">\
+                        $\{mod.content\}\
+                    </div>\
+                `;\
+                container.appendChild(card);\
+            \});\
+        \}\
+\
+        // Global function for inline onclick handler\
+        window.toggleModule = function(id) \{\
+            const content = document.getElementById(`content-$\{id\}`);\
+            const icon = document.getElementById(`icon-$\{id\}`);\
+            \
+            if (content.classList.contains('hidden')) \{\
+                content.classList.remove('hidden');\
+                icon.classList.add('rotate-180');\
+            \} else \{\
+                content.classList.add('hidden');\
+                icon.classList.remove('rotate-180');\
+            \}\
+        \};\
+\
+        function renderGlossary(data) \{\
+            const tbody = document.getElementById('glossary-body');\
+            const noResults = document.getElementById('no-results');\
+            tbody.innerHTML = '';\
+            \
+            if (data.length === 0) \{\
+                noResults.classList.remove('hidden');\
+            \} else \{\
+                noResults.classList.add('hidden');\
+                data.forEach(item => \{\
+                    const tr = document.createElement('tr');\
+                    tr.className = 'hover:bg-slate-50 transition-colors';\
+                    tr.innerHTML = `\
+                        <td class="py-3 px-4 text-sm font-medium text-slate-800">$\{item.ita\}</td>\
+                        <td class="py-3 px-4 text-sm font-mono text-blue-600 bg-blue-50/30">$\{item.eng\}</td>\
+                    `;\
+                    tbody.appendChild(tr);\
+                \});\
+            \}\
+        \}\
+\
+        function setupSearchListener() \{\
+            const searchInput = document.getElementById('glossary-search');\
+            searchInput.addEventListener('input', (e) => \{\
+                const term = e.target.value.toLowerCase();\
+                const filtered = glossaryData.filter(item => \
+                    item.ita.toLowerCase().includes(term) || \
+                    item.eng.toLowerCase().includes(term)\
+                );\
+                renderGlossary(filtered);\
+            \});\
+        \}\
+\
+        function renderLabTasks() \{\
+            const container = document.getElementById('lab-checklist');\
+            \
+            labTasks.forEach((task, index) => \{\
+                const div = document.createElement('div');\
+                div.className = 'flex items-start gap-3 p-3 rounded-lg hover:bg-slate-700 transition-colors cursor-pointer group';\
+                \
+                // Add click listener to the whole row for better UX\
+                div.addEventListener('click', (e) => \{\
+                    // Prevent double triggering if clicked exactly on the checkbox\
+                    if(e.target.tagName !== 'INPUT') \{\
+                        const cb = document.getElementById(`cb-$\{task.id\}`);\
+                        cb.checked = !cb.checked;\
+                        toggleTask(task.id, cb.checked);\
+                    \}\
+                \});\
+\
+                div.innerHTML = `\
+                    <div class="flex-shrink-0 mt-1">\
+                        <input type="checkbox" id="cb-$\{task.id\}" class="w-5 h-5 rounded border-slate-500 bg-slate-800 text-blue-500 focus:ring-blue-500 focus:ring-offset-slate-800 cursor-pointer" onchange="toggleTask('$\{task.id\}', this.checked)">\
+                    </div>\
+                    <div class="flex-grow">\
+                        <p id="text-$\{task.id\}" class="text-sm text-slate-200 transition-all duration-300 select-none">\
+                            <span class="text-xs font-mono text-slate-400 mr-2 bg-slate-900 px-1 py-0.5 rounded">Step $\{index + 1\}</span>\
+                            $\{task.text\}\
+                        </p>\
+                    </div>\
+                `;\
+                container.appendChild(div);\
+            \});\
+        \}\
+\
+        window.toggleTask = function(taskId, isChecked) \{\
+            const textEl = document.getElementById(`text-$\{taskId\}`);\
+            \
+            if (isChecked) \{\
+                completedTasks.add(taskId);\
+                textEl.classList.add('completed-task');\
+            \} else \{\
+                completedTasks.delete(taskId);\
+                textEl.classList.remove('completed-task');\
+            \}\
+            \
+            updateChart();\
+        \};\
+\
+        // --- 4. Chart.js Implementation ---\
+\
+        function initChart() \{\
+            const ctx = document.getElementById('progressChart').getContext('2d');\
+            \
+            // Custom plugin to draw text in the center\
+            const centerTextPlugin = \{\
+                id: 'centerText',\
+                beforeDraw: function(chart) \{\
+                    if (chart.config.options.elements.center) \{\
+                        var ctx = chart.ctx;\
+                        var centerConfig = chart.config.options.elements.center;\
+                        var fontStyle = centerConfig.fontStyle || 'bold';\
+                        var txt = centerConfig.text;\
+                        var color = centerConfig.color || '#000';\
+                        var maxFontSize = centerConfig.maxFontSize || 40;\
+                        var sidePadding = centerConfig.sidePadding || 20;\
+                        var sidePaddingCalculated = (sidePadding / 100) * (chart.innerRadius * 2)\
+\
+                        ctx.font = "30px " + fontStyle + " Arial";\
+                        var stringWidth = ctx.measureText(txt).width;\
+                        var elementWidth = (chart.innerRadius * 2) - sidePaddingCalculated;\
+\
+                        var widthRatio = elementWidth / stringWidth;\
+                        var newFontSize = Math.floor(30 * widthRatio);\
+                        var elementHeight = (chart.innerRadius * 2);\
+\
+                        var fontSizeToUse = Math.min(newFontSize, elementHeight, maxFontSize);\
+                        var minFontSize = centerConfig.minFontSize;\
+                        var lineWrap = (centerConfig.lineWrap == false) ? false : true;\
+                        var wrapText = false;\
+\
+                        if (minFontSize === undefined) \{\
+                            minFontSize = 20;\
+                        \}\
+\
+                        if (minFontSize && fontSizeToUse < minFontSize) \{\
+                            fontSizeToUse = minFontSize;\
+                            wrapText = true;\
+                        \}\
+\
+                        ctx.textAlign = 'center';\
+                        ctx.textBaseline = 'middle';\
+                        var centerX = ((chart.chartArea.left + chart.chartArea.right) / 2);\
+                        var centerY = ((chart.chartArea.top + chart.chartArea.bottom) / 2);\
+                        ctx.font = fontSizeToUse + "px " + fontStyle + " Arial";\
+                        ctx.fillStyle = color;\
+\
+                        if (!wrapText) \{\
+                            ctx.fillText(txt, centerX, centerY);\
+                            return;\
+                        \}\
+                    \}\
+                \}\
+            \};\
+\
+            Chart.register(centerTextPlugin);\
+\
+            progressChartInstance = new Chart(ctx, \{\
+                type: 'doughnut',\
+                data: \{\
+                    labels: ['Completati', 'Da Completare'],\
+                    datasets: [\{\
+                        data: [0, labTasks.length],\
+                        backgroundColor: [\
+                            '#2563eb', // text-blue-600\
+                            '#f1f5f9'  // text-slate-100\
+                        ],\
+                        borderWidth: 0,\
+                        hoverOffset: 2\
+                    \}]\
+                \},\
+                options: \{\
+                    responsive: true,\
+                    maintainAspectRatio: false, // CRITICAL for chart-container rules\
+                    cutout: '75%',\
+                    plugins: \{\
+                        legend: \{\
+                            display: false\
+                        \},\
+                        tooltip: \{\
+                            callbacks: \{\
+                                label: function(context) \{\
+                                    return ` $\{context.label\}: $\{context.raw\} step`;\
+                                \}\
+                            \}\
+                        \},\
+                        // Center text configuration via custom plugin\
+                        elements: \{\
+                            center: \{\
+                                text: '0/' + labTasks.length,\
+                                color: '#1e293b', // slate-800\
+                                fontStyle: 'bold',\
+                                sidePadding: 20,\
+                                minFontSize: 24,\
+                                lineWrap: false\
+                            \}\
+                        \}\
+                    \},\
+                    animation: \{\
+                        animateScale: true,\
+                        animateRotate: true\
+                    \}\
+                \}\
+            \});\
+        \}\
+\
+        function updateChart() \{\
+            if (!progressChartInstance) return;\
+\
+            const total = labTasks.length;\
+            const completed = completedTasks.size;\
+            const remaining = total - completed;\
+            \
+            const percentage = Math.round((completed / total) * 100);\
+            \
+            // Update Text UI\
+            document.getElementById('progress-percentage').innerText = `$\{percentage\}%`;\
+\
+            // Update Chart Data\
+            progressChartInstance.data.datasets[0].data = [completed, remaining];\
+            \
+            // Update Center Text Plugin\
+            progressChartInstance.options.plugins.elements.center.text = `$\{completed\}/$\{total\}`;\
+            \
+            // Dynamic color change based on completion\
+            let color = '#2563eb'; // Default Blue\
+            if (percentage === 100) color = '#16a34a'; // Green when complete\
+            else if (percentage > 0) color = '#3b82f6'; // Lighter blue while progressing\
+            \
+            progressChartInstance.data.datasets[0].backgroundColor[0] = color;\
+            \
+            progressChartInstance.update();\
+        \}\
+\
+    </script>\
+</body>\
+</html>}
